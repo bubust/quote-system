@@ -15,6 +15,11 @@
 3. 複製最頂部 `/* ... */` 裡面的所有 SQL 語句
 4. 貼到 SQL Editor 執行
 
+### 步驟二之一：登入帳號與權限保護
+1. Authentication > Users > Add user：建立自己的 email＋密碼帳號（網站登入用）
+2. Authentication 的設定裡關掉「Allow new users to sign up」（不然任何人都能自己註冊進來）
+3. SQL Editor 執行 `supabase/rls.sql`：五張表開啟 RLS，只有登入的使用者能讀寫
+
 ### 步驟三：確認資料表建立成功
 確認以下5個資料表已建立：
 - `construction_items` — 施工項目
