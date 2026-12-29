@@ -74,18 +74,7 @@ INSERT INTO company_settings (company_name, owner_name, phone, tax_id, address, 
 VALUES ('優昇國際資產管理有限公司', '陳庚溥', '0911940368', '42917139', '', 30)
 ON CONFLICT DO NOTHING;
 
--- RLS: 允許 public 存取（開發/內部用途）
-ALTER TABLE construction_items ENABLE ROW LEVEL SECURITY;
-ALTER TABLE quotes ENABLE ROW LEVEL SECURITY;
-ALTER TABLE quote_items ENABLE ROW LEVEL SECURITY;
-ALTER TABLE transport_settings ENABLE ROW LEVEL SECURITY;
-ALTER TABLE company_settings ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Public access construction_items" ON construction_items FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public access quotes" ON quotes FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public access quote_items" ON quote_items FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public access transport_settings" ON transport_settings FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Public access company_settings" ON company_settings FOR ALL USING (true) WITH CHECK (true);
+-- RLS：只有登入的使用者能讀寫。請另外執行 supabase/rls.sql（不要再用舊的全開放規則）
 
 =============================================================
 */
