@@ -317,6 +317,9 @@ export default function QuoteDisplay({ items, onUpdateItem, onDeleteItem, onMove
   const taxAmount = Math.round(grandTotal * taxRate / 100)
   const totalWithTax = grandTotal + taxAmount
 
+  // 項次跨工種連續編號，不在每個工種重新從 1 開始（與 Excel／PDF／Word 匯出一致）
+  let itemSeq = 1
+
   return (
     <div style={{ overflowX: 'auto', padding: '0 0 12px 0' }}>
       {detailItem && <ItemDetailModal item={detailItem} allItems={items} onUpdateItem={onUpdateItem} onDeleteItem={onDeleteItem} onClose={() => setDetailItem(null)} />}
@@ -340,7 +343,6 @@ export default function QuoteDisplay({ items, onUpdateItem, onDeleteItem, onMove
           {catOrder.map(cat => {
             const catItems = catMap[cat]
             const catTotal = catItems.reduce((s, i) => s + toNumber(i.total_price), 0)
-            let catSeq = 1
 
             return (
               <React.Fragment key={cat}>
@@ -361,7 +363,7 @@ export default function QuoteDisplay({ items, onUpdateItem, onDeleteItem, onMove
                 </tr>
 
                 {catItems.map((item, idx) => {
-                  const seq = item.is_sub_item ? null : catSeq++
+                  const seq = item.is_sub_item ? null : itemSeq++
                   const isDragTarget = !item.is_sub_item && dragOverId === item.id
                   return (
                     <tr
